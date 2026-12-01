@@ -1,0 +1,29 @@
+  tekrar RastgeleOrman  AF agirlikli tohum=1 PR-AUC=0.7759 (kayıtlı 0.7759)
+  tekrar RastgeleOrman  AF agirlikli tohum=2 PR-AUC=0.7804 (kayıtlı 0.7804)
+  tekrar RastgeleOrman  AF agirlikli tohum=3 PR-AUC=0.7774 (kayıtlı 0.7774)
+  tekrar RastgeleOrman  AF agirlikli tohum=4 PR-AUC=0.7756 (kayıtlı 0.7756)
+  tekrar RastgeleOrman  LF agirlikli tohum=1 PR-AUC=0.7519 (kayıtlı 0.7519)
+  tekrar RastgeleOrman  LF agirlikli tohum=2 PR-AUC=0.7479 (kayıtlı 0.7479)
+  tekrar RastgeleOrman  LF agirlikli tohum=3 PR-AUC=0.7551 (kayıtlı 0.7551)
+  tekrar RastgeleOrman  LF agirlikli tohum=4 PR-AUC=0.7495 (kayıtlı 0.7495)
+  tekrar XGBoost        AF agirlikli tohum=1 PR-AUC=0.7916 (kayıtlı 0.7916)
+  tekrar XGBoost        AF agirlikli tohum=2 PR-AUC=0.7921 (kayıtlı 0.7921)
+  tekrar XGBoost        AF agirlikli tohum=3 PR-AUC=0.7882 (kayıtlı 0.7882)
+  tekrar XGBoost        AF agirlikli tohum=4 PR-AUC=0.7907 (kayıtlı 0.7907)
+  tekrar XGBoost        LF yok       tohum=1 PR-AUC=0.7709 (kayıtlı 0.7709)
+  tekrar XGBoost        LF yok       tohum=2 PR-AUC=0.7698 (kayıtlı 0.7698)
+  tekrar XGBoost        LF yok       tohum=3 PR-AUC=0.7732 (kayıtlı 0.7732)
+  tekrar XGBoost        LF yok       tohum=4 PR-AUC=0.7697 (kayıtlı 0.7697)
+Kayan pencere: ağaç modelleri
+  XGBoost AF statik tohum=0
+  XGBoost AF kayan tohum=0
+  RastgeleOrman AF statik tohum=0
+  RastgeleOrman AF kayan tohum=0
+  XGBoost AF statik tohum=1
+  XGBoost AF kayan tohum=1
+  RastgeleOrman AF statik tohum=1
+  RastgeleOrman AF kayan tohum=1
+  XGBoost AF statik tohum=2
+  XGBoost AF kayan tohum=2
+  RastgeleOrman AF statik tohum=2
+  RastgeleOrman AF kayan tohum=2

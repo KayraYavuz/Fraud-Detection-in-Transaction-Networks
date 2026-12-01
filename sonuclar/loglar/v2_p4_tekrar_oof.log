@@ -1,0 +1,31 @@
+  tekrar GCN            AF ornekleme tohum=1 PR-AUC=0.7427 (kayıtlı 0.7427)
+  tekrar GCN            AF ornekleme tohum=2 PR-AUC=0.7221 (kayıtlı 0.7221)
+  tekrar GCN            AF ornekleme tohum=3 PR-AUC=0.7296 (kayıtlı 0.7296)
+  tekrar GCN            AF ornekleme tohum=4 PR-AUC=0.6957 (kayıtlı 0.6957)
+  tekrar GCN            LF ornekleme tohum=1 PR-AUC=0.7421 (kayıtlı 0.7421)
+  tekrar GCN            LF ornekleme tohum=2 PR-AUC=0.7534 (kayıtlı 0.7534)
+  tekrar GCN            LF ornekleme tohum=3 PR-AUC=0.7396 (kayıtlı 0.7396)
+  tekrar GCN            LF ornekleme tohum=4 PR-AUC=0.7332 (kayıtlı 0.7332)
+  tekrar GraphSAGE      AF ornekleme tohum=1 PR-AUC=0.7650 (kayıtlı 0.7650)
+  tekrar GraphSAGE      AF ornekleme tohum=2 PR-AUC=0.7680 (kayıtlı 0.7680)
+  tekrar GraphSAGE      AF ornekleme tohum=3 PR-AUC=0.7818 (kayıtlı 0.7818)
+  tekrar GraphSAGE      AF ornekleme tohum=4 PR-AUC=0.7797 (kayıtlı 0.7797)
+  tekrar GraphSAGE      LF focal     tohum=1 PR-AUC=0.7854 (kayıtlı 0.7854)
+  tekrar GraphSAGE      LF focal     tohum=2 PR-AUC=0.7837 (kayıtlı 0.7837)
+  tekrar GraphSAGE      LF focal     tohum=3 PR-AUC=0.7884 (kayıtlı 0.7884)
+  tekrar GraphSAGE      LF focal     tohum=4 PR-AUC=0.7875 (kayıtlı 0.7875)
+  tekrar MLP            AF yok       tohum=1 PR-AUC=0.7688 (kayıtlı 0.7688)
+  tekrar MLP            AF yok       tohum=2 PR-AUC=0.7771 (kayıtlı 0.7771)
+  tekrar MLP            AF yok       tohum=3 PR-AUC=0.7800 (kayıtlı 0.7800)
+  tekrar MLP            AF yok       tohum=4 PR-AUC=0.7810 (kayıtlı 0.7810)
+  tekrar MLP            LF yok       tohum=1 PR-AUC=0.7808 (kayıtlı 0.7808)
+  tekrar MLP            LF yok       tohum=2 PR-AUC=0.7791 (kayıtlı 0.7791)
+  tekrar MLP            LF yok       tohum=3 PR-AUC=0.7737 (kayıtlı 0.7737)
+  tekrar MLP            LF yok       tohum=4 PR-AUC=0.7775 (kayıtlı 0.7775)
+GraphSAGE skorları: naif ve katlama dışı
+  LF tohum=0 hazır
+  AF tohum=0 hazır
+  LF tohum=1 hazır
+  AF tohum=1 hazır
+  LF tohum=2 hazır
+  AF tohum=2 hazır

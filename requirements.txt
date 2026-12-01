@@ -1,0 +1,11 @@
+# Bu sürümlerle test edildi (macOS, Apple M2, Python 3.12)
+torch==2.14.1
+torch_geometric==2.8.0.post1
+scikit-learn==1.9.1
+xgboost==3.4.1
+pandas==3.0.6
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2
+networkx==3.7
+certifi==2026.7.22

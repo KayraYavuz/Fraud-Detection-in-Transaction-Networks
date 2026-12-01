@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolandırıcılık Tespiti · Proje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="proje.css">
+</head>
+<body class="proje">
+<nav class="ust-nav" aria-label="Proje bölümleri">
+  <a class="proje-ad" href="/">İşlem Ağlarında Dolandırıcılık Tespiti</a>
+  <div class="sekmeler">
+    <a href="/" aria-current="page">Proje</a>
+    <a href="/canli">Canlı test</a>
+    <a href="/rapor.pdf">Rapor (PDF)</a>
+  </div>
+</nav>
+
+<header class="giris">
+  <div class="giris-ic">
+    <p class="ust-baslik">Yapay Sinir Ağları · Dönem projesi · Kayra Yavuz</p>
+    <h1>İşlem ağlarında dolandırıcılık tespiti</h1>
+    <p class="giris-metin">Kara para tek bir işlemde değil, paranın hesaplar arasındaki yolunda iz bırakır. Bu projede bir
+      işlemin kiminle bağlantılı olduğuna da bakan <b>graf sinir ağlarını</b>, yalnız işlemin kendisine bakan klasik
+      modellerle karşılaştırdık. Sonra sistemi sanal bir bankada canlı denedik.</p>
+    <div class="giris-dugmeler">
+      <a class="dugme" href="/canli">Canlı testi aç</a>
+      <a class="dugme ikincil-acik" href="/rapor.pdf">Raporu indir (PDF)</a>
+    </div>
+  </div>
+  <aside class="tez" aria-label="Tek cümlede sonuç">
+    <p class="tez-etiket">Tek cümlede sonuç</p>
+    <p>Ağa bakan model en iyi klasik modelle başa baş; ikisi birleşince en iyisi oluyor. Asıl zorluk zaman:
+      yasa dışı örüntüler değişince sistem yeniden eğitilmeli.</p>
+  </aside>
+</header>
+
+<div class="sayfa">
+  <nav class="icindekiler" aria-label="İçindekiler">
+    <p>İçindekiler</p>
+    <ol>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#veri">Veri</a></li>
+      <li><a href="#modeller">Modeller ve ölçüt</a></li>
+      <li><a href="#bulgular">Bulgular</a></li>
+      <li><a href="#canli">Canlı test</a></li>
+      <li><a href="#sinirlar">Sınırlılıklar</a></li>
+      <li><a href="#calistir">Kendin çalıştır</a></li>
+    </ol>
+  </nav>
+
+  <main class="icerik">
+    <section id="problem">
+      <h2>Problem</h2>
+      <p>Kara parayı aklayanlar parayı birçok hesaba böler, kısa sürede başka hesaplarda yeniden toplar, araya
+        paravan şirketler koyar. Tek bir işleme bakan bir kural ya da model bu oyunun ancak bir parçasını görür.
+        Bütün resim, paranın kimden kime aktığını gösteren <b>ağdadır</b>.</p>
+      <p>Bu yüzden şu soruları sorduk:</p>
+      <ul class="sorular">
+        <li>İşlemin bağlantılarına bakan modeller, aynı bilgiyi tablo olarak gören klasik modellerden daha mı iyi?</li>
+        <li>Kazanç gerçekten bağlantılardan mı geliyor? Bağlantıları bozunca ne oluyor?</li>
+        <li>Yasa dışı işlemler çok az (%10); bu dengesizliği düzeltme yöntemleri işe yarıyor mu?</li>
+        <li>Sistem zamanla değişen suç yöntemlerine ve hiç görmediği yeni bir bankaya dayanabiliyor mu?</li>
+      </ul>
+    </section>
+
+    <section id="veri">
+      <h2>Veri</h2>
+      <p><b>Elliptic Bitcoin veri seti:</b> 203.769 Bitcoin işlemi ve aralarındaki 234.355 para akışı. Her işlemin
+        anonim 165 özelliği var: 93'ü işlemin kendisine ait, 72'si komşu işlemlerin özetidir. İşlemlerin 46.564'ü
+        etiketli; bunların 4.545'i (%9,8) yasa dışı. Kalanı bilinmiyor.</p>
+      <p>Veri yaklaşık ikişer haftalık 49 zaman adımına bölünmüş. Modeller <b>geçmişle eğitilip gelecekte test
+        edildi</b>, gerçek hayattaki gibi: adım 1–29 eğitim, 30–34 doğrulama, 35–49 test.</p>
+      <figure>
+        <a href="/sekiller/1_zaman_dagilimi.png" target="_blank" rel="noopener"><img src="/sekiller/1_zaman_dagilimi.png" alt="Etiketli işlemlerin zaman adımlarına dağılımı; gri bantlar doğrulama ve test dönemleri" loading="lazy"></a>
+        <figcaption>Etiketli işlemlerin zamana dağılımı. Gri bantlar doğrulama ve test dönemleri.</figcaption>
+      </figure>
+    </section>
+
+    <section id="modeller">
+      <h2>Modeller ve ölçüt</h2>
+      <div class="iki-sutun">
+        <div class="kutu">
+          <h3><span class="iz graf">Ağ modelleri</span></h3>
+          <p>Bir işlemi puanlarken para alışverişi yaptığı işlemlerin bilgisini de toplar.</p>
+          <dl class="model-liste">
+            <dt>GCN</dt><dd>Kendi bilgisini komşularınkiyle aynı ağırlıkla ortalar.</dd>
+            <dt>GraphSAGE</dt><dd>Komşuları toplar ama kendi bilgisini ayrı tutar.</dd>
+            <dt>GAT</dt><dd>Hangi komşunun daha önemli olduğunu kendisi öğrenir.</dd>
+            <dt>Yönlü GraphSAGE</dt><dd>Gelen ve giden parayı ayrı ayrı değerlendirir.</dd>
+          </dl>
+        </div>
+        <div class="kutu">
+          <h3><span class="iz tablo">Tablo modelleri</span></h3>
+          <p>Her işleme yalnız kendi özellik satırıyla bakar; bağlantıları görmez.</p>
+          <dl class="model-liste">
+            <dt>Lojistik regresyon</dt><dd>Doğrusal, en basit karşılaştırma noktası.</dd>
+            <dt>Rastgele orman</dt><dd>Yüzlerce karar ağacının oylaması.</dd>
+            <dt>XGBoost</dt><dd>Birbirinin hatasını düzelten karar ağaçları.</dd>
+            <dt>MLP</dt><dd>Grafı kullanmayan sinir ağı; ağ modellerinin "grafsız" eşi.</dd>
+          </dl>
+        </div>
+      </div>
+      <p><b>Ölçüt: PR-AUC.</b> Model işlemleri şüphe sırasına dizdiğinde yasa dışı olanları ne kadar başa koyuyor?
+        1 kusursuzdur; rastgele bir sıralama testte yaklaşık 0,065 alır (yasa dışı oranı). Yasa dışı işlemler az
+        olduğu için doğruluk (accuracy) yanıltıcıdır: her şeye "yasal" diyen bir model %93 doğru olurdu.</p>
+      <p>Her model 5 farklı tohumla eğitildi; farklar eşleştirilmiş bootstrap ile sınandı ve sonuçlar bağımsız tekrar
+        koşularıyla birebir yeniden üretildi.</p>
+    </section>
+
+    <section id="bulgular">
+      <h2>Bulgular</h2>
+
+      <article class="bulgu">
+        <h3>1. Ağ modeli, en iyi klasik modelle başa baş</h3>
+        <p class="kisaca">Yönlü GraphSAGE yalnız işlemin kendi 93 özelliğiyle 0,790 PR-AUC alıyor; XGBoost hazır
+          komşuluk özetleri dahil 165 özellikle 0,791. Fark istatistiksel olarak sıfır.</p>
+        <div class="bulgu-govde">
+          <figure>
+            <a href="/sekiller/3_ana_karsilastirma.png" target="_blank" rel="noopener"><img src="/sekiller/3_ana_karsilastirma.png" alt="Ana karşılaştırma: modellerin test PR-AUC ve F1 değerleri" loading="lazy"></a>
+            <figcaption>Test dönemi, 5 tohum ortalaması.</figcaption>
+          </figure>
+          <table class="rakam">
+            <thead><tr><th>Model</th><th>Özellik</th><th>PR-AUC</th></tr></thead>
+            <tbody>
+              <tr class="vurgu"><td>XGBoost + GNN skoru</td><td>165</td><td>0,804</td></tr>
+              <tr><td>XGBoost</td><td>165</td><td>0,791</td></tr>
+              <tr><td>Yönlü GraphSAGE</td><td>93</td><td>0,790</td></tr>
+              <tr><td>GraphSAGE</td><td>93</td><td>0,786</td></tr>
+              <tr><td>Rastgele orman</td><td>165</td><td>0,778</td></tr>
+              <tr><td>MLP</td><td>165</td><td>0,777</td></tr>
+              <tr><td>GAT</td><td>93</td><td>0,754</td></tr>
+              <tr><td>GCN</td><td>93</td><td>0,740</td></tr>
+              <tr><td>Lojistik regresyon</td><td>165</td><td>0,263</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="bulgu">
+        <h3>2. Grafa nasıl bakıldığı, graf kullanıp kullanmamaktan önemli</h3>
+        <p class="kisaca">Bağlantılar rastgele karıştırılınca ağ modellerinin başarısı düşüyor; yani gerçekten
+          bağlantıları kullanıyorlar. Ama kendi bilgisini komşularla aynı ağırlıkla karıştıran GCN ve GAT, grafı hiç
+          kullanmayan MLP'nin bile gerisinde kalıyor. Kendi bilgisini ayrı tutan GraphSAGE ise önüne geçiyor.</p>
+        <div class="bulgu-govde">
+          <figure>
+            <a href="/sekiller/7_topoloji_ablasyonu.png" target="_blank" rel="noopener"><img src="/sekiller/7_topoloji_ablasyonu.png" alt="Topoloji ablasyonu: gerçek, karıştırılmış ve kenarsız graf" loading="lazy"></a>
+            <figcaption>Gerçek, karıştırılmış ve kenarsız graf. Kesikli çizgi: aynı özelliklerle MLP.</figcaption>
+          </figure>
+          <table class="rakam">
+            <thead><tr><th>Fark (PR-AUC)</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>GraphSAGE − MLP</td><td>+0,009</td></tr>
+              <tr><td>Yönlü − yönsüz GraphSAGE</td><td>+0,004</td></tr>
+              <tr><td>GAT − MLP</td><td>−0,022</td></tr>
+              <tr><td>GCN − MLP</td><td>−0,036</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="not">Neden? Yasa dışı işlemlerin çoğunun az bağlantısı var (ortanca: 1). Kendi bilgisini komşularıyla
+          ortalayan bir model, bu az bağlantılı işlemlerin sinyalini sulandırıyor. Dört farkın hepsi istatistiksel
+          olarak anlamlı.</p>
+      </article>
+
+      <article class="bulgu">
+        <h3>3. Sessiz kahraman: ön işleme</h3>
+        <p class="kisaca">Test döneminde bazı özellikler eğitim ortalamasından 1.800 standart sapmaya kadar uzaklaşıyor.
+          Sinir ağları bu uç değerlerde çöküyor. Özellikleri sıralarına göre ölçekleyen kantil dönüşümü PR-AUC'yi 0,35–0,54'ten
+          0,72–0,78'e çıkardı: projedeki en büyük tekil etki.</p>
+        <div class="bulgu-govde tek">
+          <figure>
+            <a href="/sekiller/2_on_isleme.png" target="_blank" rel="noopener"><img src="/sekiller/2_on_isleme.png" alt="Ön işlemenin test PR-AUC'sine etkisi" loading="lazy"></a>
+            <figcaption>Z-puanı, kırpılmış z-puanı ve kantil dönüşümü.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="bulgu">
+        <h3>4. Dengesizlik ayarları sıralamayı değil, eşiği değiştiriyor</h3>
+        <p class="kisaca">Sınıf ağırlığı, Focal Loss ve ağırlıklı örnekleme modelin işlemleri ne kadar iyi sıraladığını
+          neredeyse hiç değiştirmiyor (MLP'de PR-AUC 0,770–0,776). Değişen, olasılıkların ölçeği: 0,5 eşiğinde F1 aynı
+          modelde 0,36 ile 0,78 arasında oynuyor. Yani bu ayarlar birer eşik düğmesi; eşik ayrıca seçilmeli.</p>
+        <div class="bulgu-govde tek">
+          <figure>
+            <a href="/sekiller/5_dengesizlik_stratejileri.png" target="_blank" rel="noopener"><img src="/sekiller/5_dengesizlik_stratejileri.png" alt="Dengesizlik stratejileri: PR-AUC ve iki eşikte F1" loading="lazy"></a>
+            <figcaption>PR-AUC, sabit 0,5 eşiğinde F1 ve doğrulamada seçilen eşikte F1.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="bulgu">
+        <h3>5. Birlikte en iyisi, ama sızıntısız</h3>
+        <p class="kisaca">GraphSAGE'in skoru XGBoost'a ek bir özellik olarak verilince PR-AUC 0,804'e çıkıyor: iki
+          modelden de anlamlı biçimde iyi. Ama skor, XGBoost'un eğitileceği aynı etiketlerle üretilirse model ona aşırı
+          güveniyor ve başarı 0,771'e düşüyor. Doğru yol, her parçanın skorunu o parçayı görmemiş bir modelden almak
+          (katlama dışı).</p>
+        <table class="rakam genis">
+          <thead><tr><th>XGBoost, 165 özellik</th><th>PR-AUC</th></tr></thead>
+          <tbody>
+            <tr><td>Tek başına</td><td>0,791</td></tr>
+            <tr><td>+ GNN skoru, aynı etiketlerle üretilmiş (sızıntılı)</td><td>0,771</td></tr>
+            <tr class="vurgu"><td>+ GNN skoru, katlama dışı üretilmiş</td><td>0,804</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="bulgu">
+        <h3>6. Asıl düşman zaman</h3>
+        <p class="kisaca">43. adımda büyük bir karanlık pazar kapandı ve yasa dışı işlemlerin örüntüsü değişti. O andan sonra bir
+          kez eğitilmiş modellerin hepsi neredeyse hiçbir şey yakalayamıyor. Her adımda yeniden eğitilen XGBoost birkaç
+          adımda toparlanıyor (tüm test PR-AUC 0,802 → 0,913); GraphSAGE toparlanamıyor.</p>
+        <div class="bulgu-govde tek">
+          <figure>
+            <a href="/sekiller/10_kayan_pencere.png" target="_blank" rel="noopener"><img src="/sekiller/10_kayan_pencere.png" alt="Statik ve yeniden eğitilen modellerin zaman adımına göre F1 değerleri" loading="lazy"></a>
+            <figcaption>Kesikli: bir kez eğitilen model. Düz: her test adımında o ana kadarki etiketlerle yeniden eğitilen model.</figcaption>
+          </figure>
+        </div>
+        <p class="not">Ders: bir dolandırıcılık modelinin ne kadar iyi olduğu kadar, ne kadar hızlı güncellenebildiği de
+          önemli.</p>
+      </article>
+    </section>
+
+    <section id="canli">
+      <h2>Canlı test: sanal banka</h2>
+      <p>Elliptic'in özellikleri anonim olduğundan, yeni bir transferi bu modellerle puanlamak mümkün değil. Bu yüzden
+        aynı sistemi hesap düzeyinde sentetik bir dünyada yeniden kurduk: 1.640 hesap, 90 günde yaklaşık 106.000
+        transfer, 14 gizli suç grubu ve aklamaya benzeyen masum davranışlar (maaş günü toplu ödeme, eşiğin hemen
+        altında taksit, maaşı hemen aileye aktarma). Bu dünyada hazır komşuluk özeti yok; bağlantı bilgisini yalnız
+        ağ modeli kullanabiliyor.</p>
+      <div id="canli-sonuc" class="canli-sonuc" aria-live="polite"><p class="ipucu">Sonuçlar yükleniyor…</p></div>
+      <figure>
+        <a href="/canli"><img src="/sekiller/12_platform.png" alt="Canlı test platformu: transfer formu, işlem akışı ve hesap dosyası" loading="lazy"></a>
+        <figcaption>Canlı test platformu. Transfer yapın ya da hazır bir aklama senaryosu başlatın; iki model her
+          transferden sonra bütün hesapları yeniden puanlar.</figcaption>
+      </figure>
+      <p class="not"><b>Canlıda bir ders daha:</b> platformun ilk sürümünde özellikler tüm geçmişten birikerek
+        hesaplanıyordu. 50 gün sonra ağ modeli masum hesapların %90'ını alarma verdi; tablo modeli etkilenmedi.
+        Özellikleri son 90 günden hesaplayınca yanlış alarm %3'ün altına indi. Sinir ağları, eğitimde hiç görmediği
+        aralıktaki girdilere karşı ağaçlardan çok daha hassas.</p>
+      <p><a class="dugme" href="/canli">Canlı testi aç</a></p>
+    </section>
+
+    <section id="sinirlar">
+      <h2>Sınırlılıklar</h2>
+      <ul>
+        <li>Tek bir gerçek veri seti kullanıldı ve orada düğümler hesap değil işlem; hesaplar arası döngüler
+          görünmüyor. Sentetik dünya bunu kısmen telafi ediyor ama sentetik.</li>
+        <li>Hiperparametreler kapsamlı biçimde aranmadı.</li>
+        <li>Doğrulama dönemi testten çok daha kolay; doğrulamaya dayalı seçimler bu yüzden zayıf bilgi veriyor.</li>
+        <li>Sentetik dünyadaki aklama türleri ders kitabı örnekleri; gerçek suç grupları izlendiğini fark edip
+          davranışını değiştirir.</li>
+      </ul>
+    </section>
+
+    <section id="calistir">
+      <h2>Kendin çalıştır</h2>
+      <pre><code>./kurulum.sh                        # bir kez: sanal ortam ve paketler
+python3 demo.py                     # ~1 dk: en iyi iki model, Elliptic test sonuçları
+python3 simulasyon/sunucu.py        # bu arayüz: http://localhost:8765
+python3 deneyler/calistir.py hepsi  # bütün deneyler (birkaç saat)</code></pre>
+      <p>Terminal kullanmadan: proje klasöründeki <code>Platform.command</code> dosyasına çift tıklayın.</p>
+    </section>
+
+    <footer class="kaynak">
+      <p>Temel kaynaklar: Weber ve ark. (2019), Bitcoin'de kara para aklamaya karşı graf evrişimli ağlar ·
+        Hamilton ve ark. (2017), GraphSAGE · Kipf ve Welling (2017), GCN · Veličković ve ark. (2018), GAT ·
+        Chen ve Guestrin (2016), XGBoost · Lin ve ark. (2017), Focal Loss. Tam liste raporda.</p>
+    </footer>
+  </main>
+</div>
+<script src="proje.js"></script>
+</body>
+</html>

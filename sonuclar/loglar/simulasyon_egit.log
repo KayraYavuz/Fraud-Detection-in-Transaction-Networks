@@ -1,0 +1,54 @@
+Üç dünya: 4.923 hesap (435 suçlu). 181.249 hesap çifti
+
+Ağaç modelleri eğitiliyor ...
+  XGBoost       tohum=0 PR-AUC=0.733 F1=0.632
+  XGBoost       tohum=1 PR-AUC=0.728 F1=0.654
+  XGBoost       tohum=2 PR-AUC=0.726 F1=0.646
+  XGBoost       tohum=3 PR-AUC=0.732 F1=0.643
+  XGBoost       tohum=4 PR-AUC=0.724 F1=0.648
+  RastgeleOrman tohum=0 PR-AUC=0.706 F1=0.630
+  RastgeleOrman tohum=1 PR-AUC=0.707 F1=0.635
+  RastgeleOrman tohum=2 PR-AUC=0.704 F1=0.636
+  RastgeleOrman tohum=3 PR-AUC=0.704 F1=0.623
+  RastgeleOrman tohum=4 PR-AUC=0.702 F1=0.643
+
+Sinir ağları eğitiliyor ...
+  MLP        tohum=0 PR-AUC=0.703 F1=0.617 (0 sn)
+  MLP        tohum=1 PR-AUC=0.691 F1=0.611 (0 sn)
+  MLP        tohum=2 PR-AUC=0.701 F1=0.614 (0 sn)
+  MLP        tohum=3 PR-AUC=0.702 F1=0.651 (0 sn)
+  MLP        tohum=4 PR-AUC=0.699 F1=0.602 (0 sn)
+  GCN        tohum=0 PR-AUC=0.727 F1=0.653 (15 sn)
+  GCN        tohum=1 PR-AUC=0.728 F1=0.634 (15 sn)
+  GCN        tohum=2 PR-AUC=0.727 F1=0.654 (12 sn)
+  GCN        tohum=3 PR-AUC=0.730 F1=0.669 (13 sn)
+  GCN        tohum=4 PR-AUC=0.728 F1=0.646 (9 sn)
+  GraphSAGE  tohum=0 PR-AUC=0.799 F1=0.710 (3 sn)
+  GraphSAGE  tohum=1 PR-AUC=0.790 F1=0.717 (3 sn)
+  GraphSAGE  tohum=2 PR-AUC=0.743 F1=0.655 (2 sn)
+  GraphSAGE  tohum=3 PR-AUC=0.797 F1=0.705 (3 sn)
+  GraphSAGE  tohum=4 PR-AUC=0.799 F1=0.743 (3 sn)
+  GAT        tohum=0 PR-AUC=0.789 F1=0.757 (6 sn)
+  GAT        tohum=1 PR-AUC=0.736 F1=0.686 (11 sn)
+  GAT        tohum=2 PR-AUC=0.725 F1=0.645 (5 sn)
+  GAT        tohum=3 PR-AUC=0.783 F1=0.725 (10 sn)
+  GAT        tohum=4 PR-AUC=0.762 F1=0.717 (8 sn)
+  YonluSAGE  tohum=0 PR-AUC=0.780 F1=0.674 (3 sn)
+  YonluSAGE  tohum=1 PR-AUC=0.796 F1=0.682 (4 sn)
+  YonluSAGE  tohum=2 PR-AUC=0.807 F1=0.698 (4 sn)
+  YonluSAGE  tohum=3 PR-AUC=0.766 F1=0.674 (3 sn)
+  YonluSAGE  tohum=4 PR-AUC=0.770 F1=0.676 (2 sn)
+
+Test dünyası (hiç görülmemiş 3. dünya), 5 tohum ortalaması
+
+  Model                 PR-AUC            F1   parcalama   toplama dagit_top     dongu katmanlam    ticari
+  GraphSAGE      0.786 ± 0.024 0.706 ± 0.032        0.77      0.68      0.85      0.91      0.80      0.96
+  YonluSAGE      0.784 ± 0.018 0.681 ± 0.010        0.72      0.54      0.68      0.81      0.71      0.96
+  GAT            0.759 ± 0.028 0.706 ± 0.043        0.74      0.58      0.78      0.89      0.78      0.96
+  XGBoost        0.729 ± 0.004 0.645 ± 0.008        0.66      0.51      0.64      0.89      0.81      0.99
+  GCN            0.728 ± 0.001 0.651 ± 0.013        0.75      0.59      0.82      0.92      0.76      0.99
+  RastgeleOrman  0.705 ± 0.002 0.633 ± 0.007        0.66      0.51      0.66      0.84      0.73      1.00
+  MLP            0.699 ± 0.005 0.619 ± 0.019        0.71      0.62      0.73      0.88      0.67      0.93
+  (son sütunlar: o aklama türünde rol alan hesapların yakalanma oranı)
+
+Toplam 146 sn. Platform modelleri: /Users/kayrayavuz/Desktop/GNN-Dolandiricilik-Tespiti/modeller/simulasyon

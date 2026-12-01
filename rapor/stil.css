@@ -1,0 +1,34 @@
+/* Rapor için baskı stili (A4) */
+@page { size: A4; margin: 22mm 20mm 22mm 20mm; }
+:root { --murekkep: #0b0b0b; --ikincil: #52514e; --cizgi: #e1e0d9; --vurgu: #2a78d6; }
+html { font-size: 10.5pt; }
+body {
+  font-family: "Charter", "Georgia", "Times New Roman", serif;
+  color: var(--murekkep); background: #fff; line-height: 1.5;
+  max-width: 170mm; margin: 0 auto; hyphens: auto; text-align: justify;
+}
+header#title-block-header { text-align: center; margin: 0 0 1.6em; padding-bottom: 1em; border-bottom: 1px solid var(--cizgi); }
+h1.title { font-size: 17pt; line-height: 1.25; margin: 0 0 .3em; }
+p.subtitle { font-size: 11.5pt; color: var(--ikincil); margin: 0 0 .6em; }
+p.author, p.date { margin: .1em 0; color: var(--ikincil); }
+h1, h2, h3 { font-family: "Helvetica Neue", "Arial", sans-serif; text-align: left; break-after: avoid; }
+h1 { font-size: 13.5pt; margin: 1.6em 0 .5em; }
+h2 { font-size: 11.5pt; margin: 1.3em 0 .4em; }
+h3 { font-size: 10.5pt; margin: 1.1em 0 .3em; }
+p { margin: .45em 0; }
+figure { margin: 1em 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figcaption { font-size: 9pt; color: var(--ikincil); margin-top: .3em; text-align: center; }
+table { border-collapse: collapse; margin: .8em auto; font-size: 7.8pt; font-variant-numeric: tabular-nums; break-inside: avoid; }
+th, td { padding: 2.5px 5px; border-bottom: 1px solid var(--cizgi); text-align: right; white-space: nowrap; }
+td:nth-child(-n+3), th:nth-child(-n+3) { text-align: left; white-space: normal; }
+td:first-child { white-space: nowrap; }
+th { border-bottom: 1.5px solid var(--murekkep); font-family: "Helvetica Neue", "Arial", sans-serif; font-weight: 600; }
+caption { font-size: 9pt; color: var(--ikincil); caption-side: top; margin-bottom: .3em; }
+code { font-family: "SF Mono", "Menlo", monospace; font-size: 8.8pt; }
+pre { background: #f6f5f2; padding: .6em .8em; border-radius: 4px; white-space: pre-wrap; text-align: left; }
+blockquote { margin: .8em 0; padding: .2em 1em; border-left: 3px solid var(--vurgu); color: var(--ikincil); }
+ol, ul { padding-left: 1.4em; }
+li { margin: .2em 0; }
+math { font-size: 105%; }
+a { color: var(--vurgu); text-decoration: none; }

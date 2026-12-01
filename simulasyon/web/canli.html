@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canlı Test · Dolandırıcılık Tespiti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<nav class="ust-nav" aria-label="Proje bölümleri">
+  <a class="proje-ad" href="/">İşlem Ağlarında Dolandırıcılık Tespiti</a>
+  <div class="sekmeler">
+    <a href="/">Proje</a>
+    <a href="/canli" aria-current="page">Canlı test</a>
+    <a href="/rapor.pdf">Rapor (PDF)</a>
+  </div>
+</nav>
+<header class="ust">
+  <div class="marka">
+    <span class="marka-ad">İşlem İzleme</span>
+    <span class="marka-alt">Canlı test · sanal bankada kara para aklama izleme</span>
+  </div>
+  <dl class="sayaclar">
+    <div><dt>Simülasyon zamanı</dt><dd id="zaman">—</dd></div>
+    <div><dt>Hesap</dt><dd id="hesap-sayi">—</dd></div>
+    <div><dt>Transfer</dt><dd id="transfer-sayi">—</dd></div>
+    <div><dt>Şüpheli sayılan hesap</dt><dd><span class="iz graf">Ağ</span> <span id="supheli-gnn">—</span> · <span class="iz tablo">Tablo</span> <span id="supheli-xgb">—</span></dd></div>
+  </dl>
+  <div class="ust-dugmeler">
+    <button id="nasil" class="dugme ikincil" type="button">Nasıl çalışır?</button>
+    <button id="yeni-dunya" class="dugme ikincil" type="button">Yeni dünya kur</button>
+  </div>
+</header>
+
+<main class="duzen">
+  <div class="sol">
+    <form id="transfer-formu" class="kart" autocomplete="off">
+      <h2>Transfer yap</h2>
+      <div class="alan">
+        <label for="gonderen-girdi" id="gonderen-etiket">Gönderen</label>
+        <div class="secici" data-alan="gonderen">
+          <input id="gonderen-girdi" type="text" placeholder="Ad ya da hesap no" role="combobox" aria-expanded="false" aria-controls="gonderen-liste">
+          <ul id="gonderen-liste" class="oneriler" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <button type="button" class="baglanti" id="degistir">Gönderen ile alıcının yerini değiştir</button>
+      <div class="alan">
+        <label for="alici-girdi" id="alici-etiket">Alıcı</label>
+        <div class="secici" data-alan="alici">
+          <input id="alici-girdi" type="text" placeholder="Ad ya da hesap no" role="combobox" aria-expanded="false" aria-controls="alici-liste">
+          <ul id="alici-liste" class="oneriler" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <div class="ikili">
+        <div class="alan">
+          <label for="tutar">Tutar (TL)</label>
+          <input id="tutar" type="number" min="1" step="1" inputmode="numeric" placeholder="9.500">
+        </div>
+        <div class="alan">
+          <label for="tur">Tür</label>
+          <select id="tur"><option value="para">Para</option><option value="mal">Mal satışı</option></select>
+        </div>
+      </div>
+      <div class="alan" id="esya-alani" hidden>
+        <label for="esya">Satılan mal</label>
+        <select id="esya"></select>
+        <small id="esya-ipucu" class="ipucu"></small>
+      </div>
+      <label class="onay"><input type="checkbox" id="kara-para"> Bu transfer kara para (senaryo gereği)</label>
+      <p class="hata" id="form-hata" role="alert"></p>
+      <button type="submit" class="dugme">Gönder</button>
+      <p class="ipucu">Bildirim eşiği <span class="mono">10.000 TL</span>. Eşiğin hemen altındaki tutarlar dikkat çeker.</p>
+    </form>
+
+    <section class="kart">
+      <h2>Hazır senaryolar</h2>
+      <p class="ipucu">Her senaryoda daha önce hiç suça karışmamış müşterilerden yeni bir suç grubu kurulur. Modeller grubu yalnız yeni davranışından tanıyabilir.</p>
+      <label class="onay ayni-grup"><input type="checkbox" id="ayni-grup" disabled> Son grup yeni bir operasyonla devam etsin</label>
+      <div id="senaryolar" class="senaryolar"></div>
+    </section>
+
+  </div>
+
+  <div class="orta">
+  <section class="kart tanitim" id="tanitim" aria-labelledby="tanitim-baslik">
+    <div class="baslik-satiri">
+      <h2 id="tanitim-baslik">Bu ekranda ne oluyor?</h2>
+      <button type="button" class="baglanti" id="tanitim-gizle">Gizle</button>
+    </div>
+    <ol class="adimlar">
+      <li><strong>Para hareket eder.</strong> Soldan iki hesap arasında para ya da mal gönderin, ya da hazır bir kara para aklama senaryosu başlatın.</li>
+      <li><strong>İki model karar verir.</strong> Her transferden sonra iki model bütün hesapları yeniden puanlar. <span class="iz graf">Ağ modeli</span> hesabın kiminle para alışverişi yaptığına da bakar; <span class="iz tablo">Tablo modeli</span> yalnız hesabın kendi işlemlerine bakar.</li>
+      <li><strong>Sonucu karşılaştırın.</strong> <span class="damga graf alarm">Alarm</span> modelin transferin bir tarafını şüpheli bulduğunu gösterir. "Gerçek" sütunu simülasyonun bildiği doğrudur; modeller onu görmez.</li>
+    </ol>
+    <div class="tanitim-alt">
+      <button type="button" class="dugme" id="tur-baslat">Rehberli turu başlat</button>
+      <details class="sozluk">
+        <summary>Terimler</summary>
+        <dl>
+          <dt>Katır</dt><dd>Hesabını suç grubuna kullandıran kişi; parayı bir hesaptan alıp başkasına aktarır.</dd>
+          <dt>Paravan şirket</dt><dd>Gerçek bir işi olmayan, parayı meşru göstermek için açılmış şirket.</dd>
+          <dt>Organizatör, toplayıcı</dt><dd>Kara parayı sisteme sokan ve en sonda toplayan grup üyeleri.</dd>
+          <dt>Bildirim eşiği</dt><dd>Bu simülasyonda 10.000 TL: üstündeki işlemlerin bildirildiği varsayılır. Aklayıcılar bu yüzden tutarı hemen altına böler.</dd>
+          <dt>Risk skoru</dt><dd>Modelin hesabı ne kadar şüpheli bulduğu; 0 ile 1 arası.</dd>
+          <dt>Karar eşiği</dt><dd>Skor bunu geçerse hesap şüpheli sayılır. Her modelin eşiği eğitimde ayrı seçildi.</dd>
+          <dt>Duyarlılık</dt><dd>Suçluların yüzde kaçı yakalandı.</dd>
+          <dt>Kesinlik</dt><dd>Alarmların yüzde kaçı gerçekten bir suçluya ait. Masum hesaplar çok daha fazla olduğundan birkaç yanlış alarm bile kesinliği düşürür.</dd>
+          <dt>Ağ modeli (GraphSAGE)</dt><dd>Graf sinir ağı. Bir hesabı puanlarken para alışverişi yaptığı hesapların bilgisini de toplar.</dd>
+          <dt>Tablo modeli (XGBoost)</dt><dd>Karar ağaçları topluluğu. Her hesaba yalnız kendi işlem özetiyle (sayılar, tutarlar, oranlar) bakar.</dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+
+  <section class="kart rehber" id="rehber" hidden aria-live="polite"></section>
+
+  <section class="kart skor-kart" aria-labelledby="skor-baslik">
+    <div class="baslik-satiri">
+      <h2 id="skor-baslik">Skor</h2>
+      <span class="ipucu" id="skor-not"></span>
+    </div>
+    <div class="tablo-kap">
+      <table class="skor">
+        <thead><tr><th>Model</th><th>Yakalanan<small>şüpheli bulduğu suçlu</small></th><th>Kaçırılan<small>normal sandığı suçlu</small></th><th>Yanlış alarm<small>şüpheli bulduğu masum</small></th><th>Duyarlılık<small>suçluların ne kadarı yakalandı</small></th><th>Kesinlik<small>alarmların ne kadarı doğru</small></th></tr></thead>
+        <tbody id="skor"></tbody>
+      </table>
+    </div>
+    <p class="skor-ozet" id="skor-ozet"></p>
+  </section>
+
+  <section class="kart akis-kart" aria-labelledby="akis-baslik">
+    <div class="baslik-satiri">
+      <h2 id="akis-baslik">İşlem akışı</h2>
+      <span class="ipucu">En yeni üstte. Alarm: model göndereni ya da alıcıyı şüpheli buluyor. Soldaki siyah çizgi: iki model farklı karar verdi.</span>
+    </div>
+    <div id="senaryo-ozet" class="senaryo-ozet" hidden aria-live="polite"></div>
+    <div class="tablo-kap">
+      <table class="akis">
+        <thead><tr><th>Zaman</th><th>Gönderen → alıcı</th><th class="sagda">Tutar</th><th><span class="iz graf">Ağ modeli</span><small>GraphSAGE</small></th><th><span class="iz tablo">Tablo modeli</span><small>XGBoost</small></th><th>Gerçek</th></tr></thead>
+        <tbody id="akis"></tbody>
+      </table>
+    </div>
+    <p class="bos" id="akis-bos">Henüz transfer yok. Soldan bir transfer gönderin ya da bir senaryo başlatın.</p>
+  </section>
+  </div>
+
+  <aside class="kart sag" id="dosya" aria-live="polite"></aside>
+</main>
+
+<div id="ipucu-kutusu" class="ipucu-kutusu" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

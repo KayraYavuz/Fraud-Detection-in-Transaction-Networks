@@ -1,0 +1,6 @@
+Kayan pencere: GraphSAGE
+  GraphSAGE LF statik tohum=0
+  GraphSAGE LF kayan tohum=0
+  GraphSAGE LF statik tohum=1
+  GraphSAGE LF kayan tohum=1
+  GraphSAGE LF kayan tohum=2

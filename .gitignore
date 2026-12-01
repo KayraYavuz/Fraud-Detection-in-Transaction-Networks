@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+veri/ham/
+veri/elliptic.npz
+veri/gomme/
+demo_cikti/
+*.part
+veri/tekerler/
+veri/simulasyon/
